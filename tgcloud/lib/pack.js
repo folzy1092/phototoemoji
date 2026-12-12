@@ -392,6 +392,7 @@ export function describeError(e, lang = 'ru') {
     case 'VIDEO_HEAVY': return t(lang, 'err_video_heavy');
     case 'VIDEO_UNREADABLE': case 'FFMPEG_FAILED': return t(lang, 'err_video');
     case 'VIDEO_TILE_BIG': return t(lang, 'err_video_tile');
+    case 'VIDEO_OFF': return t(lang, 'err_video_off');
     case 'NOT_FOUND': return t(lang, 'pack_not_found');
     default: return t(lang, 'err_generic', e && e.message);
   }

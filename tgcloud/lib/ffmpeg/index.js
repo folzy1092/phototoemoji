@@ -26,6 +26,24 @@ const PIECE = 4 * 1024 * 1024;
 const STACK = 8 * 1024 * 1024;
 
 let compiled = null;
+let wasmOk = null;
+
+/**
+ * Whether the isolate may compile WebAssembly. The platform can switch it off
+ * ("Wasm code generation disallowed by embedder"); without it there is no
+ * ffmpeg, so video drafts are refused up front instead of failing later.
+ */
+export function wasmAvailable() {
+  if (wasmOk === null) {
+    try {
+      new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+      wasmOk = true;
+    } catch (_) {
+      wasmOk = false;
+    }
+  }
+  return wasmOk;
+}
 
 async function fetchPiece(from) {
   const to = Math.min(WASM_SIZE, from + PIECE) - 1;
@@ -54,6 +72,7 @@ async function fetchPiece(from) {
 
 async function wasmModule() {
   if (compiled) return compiled;
+  if (!wasmAvailable()) throw new Error('VIDEO_OFF');
   const buf = new Uint8Array(WASM_SIZE);
   const starts = [];
   for (let s = 0; s < WASM_SIZE; s += PIECE) starts.push(s);

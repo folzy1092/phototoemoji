@@ -17,6 +17,7 @@ export const VIDEO = {
     err_video_big: 'Видео больше 20 МБ — Telegram не даёт ботам скачивать такие. Пришли его обычным видео (не файлом) или обрежь.',
     err_video_heavy: 'Видео слишком большое по разрешению — больше 720p не успеваю обработать. Пришли его обычным видео (не файлом) или сожми.',
     err_video_tile: 'Видео слишком сложное: эмодзи не влезает в лимит Telegram 256 КБ. Попробуй другое видео.',
+    err_video_off: 'Анимированные эмодзи из видео и GIF временно недоступны. Фото, картинки и текст работают как обычно.',
   },
   en: {
     unsupported_file: 'I need a picture (JPEG, PNG), a video or a GIF — send it as a photo, a video or a file.',
@@ -33,6 +34,7 @@ export const VIDEO = {
     err_video_big: 'The video is over 20 MB — Telegram doesn’t let bots download those. Send it as a regular video (not a file) or trim it.',
     err_video_heavy: 'The video’s resolution is too high — I can’t process more than 720p in time. Send it as a regular video (not a file) or compress it.',
     err_video_tile: 'The video is too complex: an emoji doesn’t fit Telegram’s 256 KB limit. Try another video.',
+    err_video_off: 'Animated emoji from videos and GIFs are temporarily unavailable. Photos, pictures and text work as usual.',
   },
   ar: {
     unsupported_file: 'أحتاج صورة (JPEG أو PNG) أو فيديو أو GIF — أرسلها كصورة أو فيديو أو ملف.',
@@ -49,6 +51,7 @@ export const VIDEO = {
     err_video_big: 'الفيديو أكبر من 20 ميغابايت — لا يسمح Telegram للبوتات بتنزيله. أرسله كفيديو عادي (ليس كملف) أو قصّه.',
     err_video_heavy: 'دقة الفيديو عالية جدًا — لا أستطيع معالجة أكثر من 720p في الوقت المتاح. أرسله كفيديو عادي (ليس كملف) أو اضغطه.',
     err_video_tile: 'الفيديو معقّد جدًا: الرمز لا يتّسع في حدّ Telegram البالغ 256 كيلوبايت. جرّب فيديو آخر.',
+    err_video_off: 'الرموز المتحركة من الفيديو و GIF غير متاحة مؤقتًا. الصور والنصوص تعمل كالمعتاد.',
   },
   es: {
     unsupported_file: 'Necesito una imagen (JPEG, PNG), un video o un GIF: envíalo como foto, video o archivo.',
@@ -65,6 +68,7 @@ export const VIDEO = {
     err_video_big: 'El video supera los 20 MB: Telegram no deja que los bots lo descarguen. Envíalo como video normal (no como archivo) o recórtalo.',
     err_video_heavy: 'La resolución del video es demasiado alta: no llego a procesar más de 720p. Envíalo como video normal (no como archivo) o comprímelo.',
     err_video_tile: 'El video es demasiado complejo: un emoji no cabe en el límite de 256 KB de Telegram. Prueba con otro video.',
+    err_video_off: 'Los emojis animados de videos y GIF no están disponibles temporalmente. Las fotos, imágenes y textos funcionan como siempre.',
   },
   pt: {
     unsupported_file: 'Preciso de uma imagem (JPEG, PNG), um vídeo ou um GIF — mande como foto, vídeo ou arquivo.',
@@ -81,5 +85,6 @@ export const VIDEO = {
     err_video_big: 'O vídeo tem mais de 20 MB — o Telegram não deixa bots baixarem. Mande como vídeo normal (não como arquivo) ou corte.',
     err_video_heavy: 'A resolução do vídeo é alta demais — não consigo processar mais de 720p a tempo. Mande como vídeo normal (não como arquivo) ou comprima.',
     err_video_tile: 'O vídeo é complexo demais: um emoji não cabe no limite de 256 KB do Telegram. Tente outro vídeo.',
+    err_video_off: 'Emojis animados de vídeos e GIFs estão temporariamente indisponíveis. Fotos, imagens e textos funcionam normalmente.',
   },
 };

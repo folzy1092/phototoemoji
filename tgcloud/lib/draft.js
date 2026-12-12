@@ -18,6 +18,7 @@ import { loadSource, MAX_ALBUM } from './source.js';
 import { startJob, getJob, describeError } from './pack.js';
 import { offerStickerTargets, stickerFromLink } from './sticker.js';
 import { videoOf, usableVariants, openClip, previewMp4, firstFrame } from './video.js';
+import { wasmAvailable } from './ffmpeg/index.js';
 import { log, logError, esc } from './log.js';
 import { tr } from './i18n.js';
 import { isPaidPlan, checkLimit, countUse, sendLimitHit, onProPaid, PRO_PRICE } from './plan.js';
@@ -166,6 +167,10 @@ const SOURCE_ICON = { text: '🔤', album: '📚', video: '🎞' };
 export async function createVideoDraft(message) {
   const user = message.from;
   const variants = videoOf(message);
+  if (!wasmAvailable()) {
+    const T = await tr(user.id, user.language_code);
+    return api.sendMessage({ chat_id: message.chat.id, text: `❌ ${describeError(new Error('VIDEO_OFF'), T.lang)}` });
+  }
   if (!usableVariants(variants).length && variants[0].size > MAX_DOWNLOAD) {
     const T = await tr(user.id, user.language_code);
     return api.sendMessage({ chat_id: message.chat.id, text: `❌ ${describeError(new Error('VIDEO_TOO_BIG'), T.lang)}` });
