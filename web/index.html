@@ -42,9 +42,11 @@
   <button id="action" hidden></button>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     // Same languages as the bot (tgcloud/lib/i18n.js). The endpoint reports the
     // user's chosen language; until then the Telegram app language is used.
@@ -81,7 +83,7 @@
       if (L[base]) return base;
       return RU_LIKE.includes(base) ? 'ru' : 'en';
     }
-    const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
     let lang = detect(tgUser && tgUser.language_code);
     const T = (key, ...a) => { const v = L[lang][key]; return typeof v === 'function' ? v(...a) : v; };
 
@@ -104,9 +106,22 @@
     }
     setLang(lang);
 
+    const RPC_TIMEOUT_MS = 45_000;
+    const NO_REPLY = Symbol('no-reply');
+
     function call(name, input) {
       return new Promise((resolve, reject) => {
-        tg.Serverless.call(name, input, (err, result) => (err ? reject(err) : resolve(result)));
+        const timer = setTimeout(() => reject(NO_REPLY), RPC_TIMEOUT_MS);
+        const finish = (err, result) => {
+          clearTimeout(timer);
+          if (err) reject(err);
+          else resolve(result);
+        };
+        try {
+          tg.Serverless.call(name, input, finish);
+        } catch (e) {
+          finish(e);
+        }
       });
     }
 
@@ -129,25 +144,27 @@
       tg.HapticFeedback && tg.HapticFeedback.notificationOccurred('success');
     }
 
-    function failed(message) {
+    function failed(message, retry = true) {
       state = 'failed';
       $('title').textContent = T('failed');
       $('hint').textContent = message;
       $('hint').classList.add('error');
       const btn = $('action');
       btn.textContent = T('retry');
-      btn.hidden = false;
-      btn.onclick = () => {
+      btn.hidden = !retry;
+      btn.onclick = retry ? () => {
         btn.hidden = true;
         $('hint').classList.remove('error');
         state = 'building';
         setLang(lang);
         run();
-      };
+      } : null;
     }
 
     async function run() {
-      if (!Number.isInteger(jobId) || jobId <= 0) return failed(T('openFromBot'));
+      if (!Number.isInteger(jobId) || jobId <= 0 || !tg || !tg.Serverless || typeof tg.Serverless.call !== 'function') {
+        return failed(T('openFromBot'), false);
+      }
       let errors = 0;
       for (;;) {
         try {
@@ -159,6 +176,8 @@
           render(r);
           if (r.busy) await sleep(2000);
         } catch (e) {
+          // A timed-out call may still be finishing on the server. Let the user retry explicitly.
+          if (e === NO_REPLY) return failed(T('network'));
           if (e && e.parameters && e.parameters.lang) setLang(e.parameters.lang);
           if (++errors >= 3) return failed((e && e.message) || T('network'));
           await sleep(1500 * errors);
